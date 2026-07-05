@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<!-- v1.0 | 5 juli 2026: Quiz WK27 (nieuwsweek 27 juni t/m 3 juli 2026) -->
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cybercrimeinfo Quiz - Week 27-2026</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Outfit:wght@300;400;600;700&display=swap');
+
+        :root {
+            --bg: #0a0e17;
+            --surface: #111827;
+            --surface-hover: #1a2234;
+            --border: #1e293b;
+            --accent: #f59e0b;
+            --accent-glow: rgba(245, 158, 11, 0.15);
+            --correct: #10b981;
+            --correct-bg: rgba(16, 185, 129, 0.1);
+            --wrong: #ef4444;
+            --wrong-bg: rgba(239, 68, 68, 0.1);
+            --text: #e2e8f0;
+            --text-dim: #94a3b8;
+            --text-muted: #64748b;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .container { max-width: 800px; margin: 0 auto; padding: 2rem 1.5rem; }
+
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        header .badge {
+            display: inline-block;
+            background: var(--accent-glow);
+            color: var(--accent);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.35rem 1rem;
+            border-radius: 100px;
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            margin-bottom: 1rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #f59e0b, #fbbf24);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header p { color: var(--text-dim); font-size: 1rem; }
+
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background: var(--border);
+            border-radius: 2px;
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--accent);
+            border-radius: 2px;
+            transition: width 0.3s ease;
+            width: 0%;
+        }
+
+        .score-display {
+            text-align: right;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            margin-bottom: 1.5rem;
+        }
+
+        .question-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .question-number {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--accent);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 0.75rem;
+        }
+
+        .question-text {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 1.25rem;
+            line-height: 1.5;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            padding: 0.85rem 1.1rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            text-align: left;
+            width: 100%;
+            color: var(--text);
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.95rem;
+        }
+
+        .option:hover:not(:disabled) {
+            background: var(--surface-hover);
+            border-color: var(--accent);
+        }
+
+        .option-letter {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            min-width: 22px;
+            text-align: center;
+            padding: 0.2rem 0.4rem;
+            background: var(--border);
+            border-radius: 4px;
+            transition: all 0.15s ease;
+        }
+
+        .option.correct {
+            background: var(--correct-bg);
+            border-color: var(--correct);
+        }
+
+        .option.correct .option-letter {
+            background: var(--correct);
+            color: white;
+        }
+
+        .option.wrong {
+            background: var(--wrong-bg);
+            border-color: var(--wrong);
+        }
+
+        .option.wrong .option-letter {
+            background: var(--wrong);
+            color: white;
+        }
+
+        .option:disabled { cursor: default; }
+
+        .explanation {
+            margin-top: 1rem;
+            padding: 0.9rem 1.1rem;
+            background: rgba(245, 158, 11, 0.08);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 6px 6px 0;
+            font-size: 0.9rem;
+            color: var(--text-dim);
+            line-height: 1.5;
+            display: none;
+        }
+
+        .explanation.visible { display: block; }
+
+        .results {
+            display: none;
+            text-align: center;
+            padding: 3rem 2rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            margin-top: 2rem;
+        }
+
+        .results.visible { display: block; }
+
+        .result-score {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 4rem;
+            font-weight: 700;
+            color: var(--accent);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .result-label {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .result-desc {
+            color: var(--text-dim);
+            max-width: 420px;
+            margin: 0 auto 2rem;
+        }
+
+        .result-link {
+            display: inline-block;
+            padding: 0.75rem 2rem;
+            background: var(--accent);
+            color: #000;
+            font-weight: 700;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: opacity 0.15s;
+        }
+
+        .result-link:hover { opacity: 0.85; }
+
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.82rem;
+        }
+
+        footer a { color: var(--accent); text-decoration: none; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <div class="badge">Week 27 &bull; 2026</div>
+        <h1>Cybercrime Quiz</h1>
+        <p>Van een klant van bunq die via het Kifid zijn geld terugkreeg en de eerste ransomwareaanval die volledig autonoom door kunstmatige intelligentie werd uitgevoerd, tot de grootste beveiligingsupdate van Chrome ooit met 382 lekken en drones boven Kleine Brogel en vliegbasis Volkel. Hoeveel van het cybernieuws van 27 juni tot en met 3 juli 2026 heb jij meegekregen?</p>
+    </header>
+
+    <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+    <div class="score-display">Score: <span id="scoreDisplay">0</span> / 20</div>
+
+    <div id="quizContainer"></div>
+    <div class="results" id="results">
+        <div class="result-score" id="finalScore"></div>
+        <div class="result-label" id="finalLabel"></div>
+        <div class="result-desc" id="finalDesc"></div>
+        <a href="https://www.ccinfo.nl" class="result-link">Meer cybercrime nieuws op ccinfo.nl</a>
+    </div>
+
+    <footer>
+        <p>Cybercrimeinfo Quiz WK27-2026 &bull; <a href="https://www.ccinfo.nl">ccinfo.nl</a> &bull; 5 juli 2026</p>
+    </footer>
+</div>
+
+<script>
+    const questions = [
+        {
+                "q": "Een klant van bunq kreeg via klachteninstituut Kifid geld terug na ongeautoriseerde betalingen met Google Pay. Om welk bedrag ging het?",
+                "options": [
+                        "5.000 euro",
+                        "2.000 euro",
+                        "8.000 euro",
+                        "500 euro"
+                ],
+                "correct": 0,
+                "explanation": "Het Kifid oordeelde dat bunq de klant de volledige 5.000 euro moest vergoeden na frauduleuze betalingen via Google Pay."
+        },
+        {
+                "q": "Bij Avans Hogeschool waren persoonsgegevens bijna een jaar toegankelijk. In welk systeem zat het datalek?",
+                "options": [
+                        "OSIRIS",
+                        "AMIGO",
+                        "Blackboard",
+                        "Magister"
+                ],
+                "correct": 1,
+                "explanation": "Het lek zat in het systeem AMIGO, gebouwd op Microsoft Power BI. Gevoelige persoonsgegevens waren daardoor bijna een jaar toegankelijk."
+        },
+        {
+                "q": "Welke ransomwaregroep plaatste het Nederlandse interieurbedrijf Steegaa Interior op zijn leaksite?",
+                "options": [
+                        "Anubis",
+                        "Stormous",
+                        "The Gentlemen",
+                        "REDACT"
+                ],
+                "correct": 2,
+                "explanation": "The Gentlemen claimde Steegaa Interior uit Helmond op 1 juli 2026 en dreigde bedrijfsgegevens openbaar te maken."
+        },
+        {
+                "q": "De totale schade door fraude in het Nederlandse betalingsverkeer steeg met 22 procent. Naar welk bedrag ging het totaal?",
+                "options": [
+                        "41 miljoen euro",
+                        "148 miljoen euro",
+                        "658 miljoen euro",
+                        "198 miljoen euro"
+                ],
+                "correct": 3,
+                "explanation": "Het totale fraudebedrag steeg tot 198 miljoen euro. Bij overschrijvingsfraude ging het om ongeveer 148 miljoen euro."
+        },
+        {
+                "q": "De authenticatiezwakte CVE-2026-48558 in beheersoftware SimpleHelp kreeg de hoogst mogelijke ernstscore. Welke CVSS-score was dat?",
+                "options": [
+                        "10.0",
+                        "9.8",
+                        "8.8",
+                        "7.6"
+                ],
+                "correct": 0,
+                "explanation": "CVE-2026-48558 kreeg CVSS-score 10.0. Een vervalst token omzeilt de meervoudige verificatie, waarna een aanvaller een volledige sessie krijgt."
+        },
+        {
+                "q": "Google bracht de grootste beveiligingsupdate uit de geschiedenis van Chrome uit. Hoeveel kwetsbaarheden werden verholpen?",
+                "options": [
+                        "150",
+                        "382",
+                        "358",
+                        "500"
+                ],
+                "correct": 1,
+                "explanation": "De update verhielp 382 kwetsbaarheden, waarvan 15 kritiek. Google ontdekte er zelf 358, waarbij experts een rol van kunstmatige intelligentie vermoeden."
+        },
+        {
+                "q": "De kwetsbaarheid 'Bad Epoll' (CVE-2026-46242) in de kernel van Linux bleek zeer betrouwbaar. In ongeveer welk deel van de tests werden volledige beheerdersrechten op Android verkregen?",
+                "options": [
+                        "ongeveer de helft",
+                        "ongeveer 75 procent",
+                        "ongeveer 99 procent",
+                        "ongeveer 10 procent"
+                ],
+                "correct": 2,
+                "explanation": "In ongeveer 99 procent van de geteste gevallen werden beheerdersrechten verkregen. Het lek kan vanuit de sandbox van Chrome worden geactiveerd, met een tijdvenster van slechts zes instructies breed."
+        },
+        {
+                "q": "Bij Nissan Americas ontstond een datalek door een zerodaylek. In welk product van Oracle zat die kwetsbaarheid?",
+                "options": [
+                        "Fusion Middleware",
+                        "WebLogic Server",
+                        "Database",
+                        "PeopleSoft"
+                ],
+                "correct": 3,
+                "explanation": "Het ging om een zeroday in Oracle PeopleSoft (CVE-2026-35273). Mogelijk lekten persoonlijke, financiële en fiscale gegevens in de VS, Canada, Mexico en Brazilië."
+        },
+        {
+                "q": "Onderzoekers documenteerden de eerste ransomwareaanval die volledig autonoom door kunstmatige intelligentie werd uitgevoerd. Hoeveel instanties van de software Nacos werden daarbij versleuteld?",
+                "options": [
+                        "1.342",
+                        "600",
+                        "91",
+                        "2.000"
+                ],
+                "correct": 0,
+                "explanation": "De aanval versleutelde 1.342 instanties van Nacos en voerde meer dan 600 losse payloads uit. Opvallend was dat het bitcoinadres in de losgeldbrief een bekend voorbeeldadres uit de documentatie van Bitcoin bleek."
+        },
+        {
+                "q": "De infostealer PamStealer voor macOS verspreidde zich via een nagemaakte versie van een populaire app op de Mac. Welke app werd nagebootst?",
+                "options": [
+                        "Rectangle",
+                        "Maccy",
+                        "Alfred",
+                        "CleanMyMac"
+                ],
+                "correct": 1,
+                "explanation": "PamStealer, geschreven in de taal Rust, werd verspreid via een nagemaakte versie van de klembordapp Maccy. De malware blokkeert uitvoering in onder meer Rusland en Wit-Rusland."
+        },
+        {
+                "q": "De techniek ClickFix, waarbij slachtoffers zelf een schadelijk commando plakken, nam sterk toe. Met welk percentage steeg het volgens ESET?",
+                "options": [
+                        "47 procent",
+                        "155 procent",
+                        "517 procent",
+                        "90 procent"
+                ],
+                "correct": 2,
+                "explanation": "ESET zag een stijging van 517 procent tussen eind 2024 en de eerste helft van 2025. Microsoft Defender Experts trof de techniek aan bij 47 procent van de gevallen van initiële toegang."
+        },
+        {
+                "q": "Een agressieve wachtwoordspraycampagne richtte zich via Azure CLI op Microsoft 365. Hoeveel inlogpogingen werden in twee weken geteld?",
+                "options": [
+                        "ongeveer 1 miljoen",
+                        "ongeveer 13 miljoen",
+                        "ongeveer 200 miljoen",
+                        "ruim 81 miljoen"
+                ],
+                "correct": 3,
+                "explanation": "In twee weken werden ruim 81 miljoen inlogpogingen geteld. Minstens 78 accounts binnen 64 organisaties werden overgenomen, waarbij acht bedrijven helemaal geen meervoudige verificatie hadden ingesteld."
+        },
+        {
+                "q": "De FBI ontmantelde het proxynetwerk NetNut, dat werd gevoed door het botnet Popa. Uit hoeveel besmette apparaten bestond dat botnet minstens?",
+                "options": [
+                        "twee miljoen",
+                        "tweehonderdduizend",
+                        "vijfhonderdduizend",
+                        "tien miljoen"
+                ],
+                "correct": 0,
+                "explanation": "Het botnet bestond uit minstens twee miljoen besmette apparaten, waaronder slimme televisies en streamingboxen. Google zag in één week 316 verschillende dreigingsclusters het netwerk gebruiken."
+        },
+        {
+                "q": "Een 19-jarige verdachte van lidmaatschap van Scattered Spider werd uitgeleverd naar Chicago. Vanuit welk land gebeurde die uitlevering?",
+                "options": [
+                        "Estland",
+                        "Finland",
+                        "Nederland",
+                        "Verenigd Koninkrijk"
+                ],
+                "correct": 1,
+                "explanation": "Peter Stokes, met de Amerikaanse en Estse nationaliteit, werd vanuit Finland uitgeleverd naar Chicago. Hij zou de aliassen Bouquet, Spencer en Jordan hebben gebruikt."
+        },
+        {
+                "q": "De Belgische politie hield een 19-jarige uit Antwerpen aan voor een leidende rol in een phishingbende. Hoe groot was de buit ongeveer?",
+                "options": [
+                        "ongeveer 100.000 euro",
+                        "ongeveer 8 miljoen euro",
+                        "meer dan een half miljoen euro",
+                        "ongeveer 250.000 euro"
+                ],
+                "correct": 2,
+                "explanation": "De buit bedroeg meer dan een half miljoen euro. De verdachte werd opgepakt na terugkeer uit Dubai, het onderzoek liep vanuit Oost-Vlaanderen."
+        },
+        {
+                "q": "De Belgische politiezone Arro Ieper koos een opvallend middel om fraudetips te verspreiden. Wat gebruikte de zone?",
+                "options": [
+                        "bierviltjes",
+                        "koffiebekers",
+                        "bushokjes",
+                        "broodzakken"
+                ],
+                "correct": 3,
+                "explanation": "De politiezone verspreidde 50.000 broodzakken met fraudetips in de campagne 'Maak de juiste klik'. In België loopt de schade door online oplichting dit jaar al op tot 8 miljoen euro."
+        },
+        {
+                "q": "Het IISS onderzocht dronewaarnemingen boven Europa tussen augustus 2024 en februari 2026. Hoeveel waarnemingen telde het instituut?",
+                "options": [
+                        "144",
+                        "48",
+                        "190",
+                        "360"
+                ],
+                "correct": 0,
+                "explanation": "Het IISS telde 144 dronewaarnemingen in dertien landen, waarschijnlijk uitgevoerd door Rusland. Bijna de helft vond plaats boven militaire faciliteiten."
+        },
+        {
+                "q": "Boven welke Belgische luchtmachtbasis, waar Amerikaanse kernbommen zijn opgeslagen, werden drones gesignaleerd?",
+                "options": [
+                        "Florennes",
+                        "Kleine Brogel",
+                        "Koksijde",
+                        "Beauvechain"
+                ],
+                "correct": 1,
+                "explanation": "Boven Kleine Brogel, waar Amerikaanse B61-12-bommen liggen, werden drones waargenomen. Ook boven de Nederlandse vliegbasis Volkel, thuisbasis van de F-35, doken drones op."
+        },
+        {
+                "q": "De nieuwe Nederlandse Cyberbeveiligingswet vormt de invulling van de Europese NIS2-richtlijn. Voor ongeveer hoeveel organisaties gaat de wet gelden?",
+                "options": [
+                        "ongeveer 800",
+                        "ongeveer 80.000",
+                        "ongeveer 8.000",
+                        "ongeveer 800.000"
+                ],
+                "correct": 2,
+                "explanation": "De wet gaat gelden voor ongeveer achtduizend organisaties, met verwachte inwerkingtreding op 15 augustus 2026. Bestuurders moeten aantoonbare kennis van cybersecurity bezitten."
+        },
+        {
+                "q": "Volgens Check Point vereist slechts een klein deel van alle kritieke cyberwaarschuwingen werkelijk directe actie. Welk percentage is dat?",
+                "options": [
+                        "42 procent",
+                        "18 procent",
+                        "10,5 procent",
+                        "7,8 procent"
+                ],
+                "correct": 3,
+                "explanation": "Slechts 7,8 procent van de kritieke waarschuwingen vraagt werkelijk om directe maatregelen. Het aantal kritieke kwetsbaarheden verdubbelde ruimschoots, van 18 naar 42 procent."
+        }
+];
+
+    let score = 0;
+    let answered = 0;
+
+    function render() {
+        const container = document.getElementById('quizContainer');
+        container.innerHTML = questions.map((q, i) => `
+            <div class="question-card" id="card-${i}">
+                <div class="question-number">Vraag ${i + 1} van ${questions.length}</div>
+                <div class="question-text">${q.q}</div>
+                <div class="options">
+                    ${q.options.map((opt, j) => `
+                        <button class="option" id="opt-${i}-${j}" onclick="answer(${i}, ${j})">
+                            <span class="option-letter">${['A','B','C','D'][j]}</span>
+                            <span>${opt}</span>
+                        </button>
+                    `).join('')}
+                </div>
+                <div class="explanation" id="exp-${i}">${q.explanation}</div>
+            </div>
+        `).join('');
+    }
+
+    function answer(qi, chosen) {
+        const q = questions[qi];
+        const buttons = document.querySelectorAll(`#card-${qi} .option`);
+        buttons.forEach(btn => btn.disabled = true);
+
+        if (chosen === q.correct) {
+            buttons[chosen].classList.add('correct');
+            score++;
+            document.getElementById('scoreDisplay').textContent = score;
+        } else {
+            buttons[chosen].classList.add('wrong');
+            buttons[q.correct].classList.add('correct');
+        }
+
+        document.getElementById(`exp-${qi}`).classList.add('visible');
+        answered++;
+
+        const pct = (answered / questions.length) * 100;
+        document.getElementById('progress').style.width = pct + '%';
+
+        if (answered === questions.length) {
+            setTimeout(showResults, 800);
+        }
+    }
+
+    function showResults() {
+        document.getElementById('results').classList.add('visible');
+        document.getElementById('finalScore').textContent = score + '/20';
+        let label, desc;
+        if (score >= 18) { label = 'Uitstekend!'; desc = 'Je hebt het cybernieuws van week 27 op de voet gevolgd. Indrukwekkend!'; }
+        else if (score >= 14) { label = 'Goed gedaan!'; desc = 'Sterke prestatie. Je bent goed op de hoogte van de cybersecurity ontwikkelingen.'; }
+        else if (score >= 10) { label = 'Niet slecht!'; desc = 'Redelijke score. Volg ccinfo.nl dagelijks voor meer diepgang.'; }
+        else { label = 'Blijf oefenen!'; desc = 'De wereld van cybercrime verandert snel. Lees dagelijks mee op ccinfo.nl.'; }
+        document.getElementById('finalLabel').textContent = label;
+        document.getElementById('finalDesc').textContent = desc;
+        document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    render();
+</script>
+</body>
+</html>
